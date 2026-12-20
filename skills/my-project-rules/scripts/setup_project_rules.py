@@ -39,6 +39,14 @@ These rules are mandatory for every Codex task in this repository.
 - Use available Firebase skills automatically for Firebase tasks without asking first.
 - At the end of each task, mention the skills used.
 
+## Independent Review and Tests
+
+- Every task must have an independent reviewer distinct from the implementer. Assign a reviewer with higher capability than the implementer, using a stronger model or higher reasoning effort where available. The implementer cannot approve their own work.
+- The reviewer must independently inspect the requirements, changes, and relevant test results, and report findings before delivery. Have the implementer address findings and the reviewer verify the fixes.
+- If a higher-capability independent reviewer is unavailable, state the limitation and leave review pending. Never claim independent approval without it.
+- Treat tests as the expected behavior. Never change, remove, skip, or weaken a test merely to make the implementation pass.
+- Change a test only when the test itself is demonstrably incorrect. Document the incorrect expectation and supporting requirement or evidence, and have the independent reviewer verify the correction.
+
 ## UI Verification
 
 - Before creating any UI view, widget, screen component, or visual element, evaluate whether it should be reusable.

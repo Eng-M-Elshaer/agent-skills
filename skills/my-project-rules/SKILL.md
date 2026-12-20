@@ -49,7 +49,9 @@ The generated `AGENTS.md` tells future agents to:
 - Follow commit prefixes: `[Add]`, `[Modify]`, or `[Fix]`.
 - Mention the skills used at the end of each task.
 - Execute the task with Luna 5.6 at Medium reasoning/effort.
-- At the end of the task, perform the review with a Sol 5.6 Medium sub-agent selected according to the project's language and framework before presenting the result.
+- At the end of every task, use an independent reviewer distinct from the implementer. Select a reviewer with higher capability, using a stronger model or higher reasoning effort where available. Choose one suited to the project's language and framework.
+- The reviewer independently checks requirements, changes, and relevant test results. The implementer addresses findings and the reviewer verifies fixes. If a higher-capability independent reviewer is unavailable, report the limitation and leave review pending.
+- Never change, remove, skip, or weaken a test merely to make the implementation pass. Change a test only when its expectation is demonstrably incorrect. Document the evidence and have the independent reviewer verify the correction.
 - Act as a senior specialist for the project type before implementation:
   - iOS: act as a Senior iOS Developer.
   - Android: act as a Senior Android Developer.
@@ -72,7 +74,7 @@ Apply these when the generated rules are active:
 - Firebase: use available Firebase skills automatically for authentication, Firestore, hosting, app hosting, Data Connect, AI Logic, and other Firebase tasks.
 - UI changes: use the most specific visual verification tool available; use `screenshot` when OS-level or simulator screenshots are needed.
 - UI components: before creating any UI view, widget, screen component, or visual element, evaluate whether it should be reusable and design it with SOLID principles where they apply.
-- Model workflow: use Luna 5.6 at Medium for implementation, then use a Sol 5.6 Medium sub-agent specialized for the project's language/framework as the final reviewer.
+- Model workflow: use Luna 5.6 at Medium for implementation where available. Select a separate, higher-capability reviewer suited to the project's language/framework for final review.
 
 ## Script Behavior
 
