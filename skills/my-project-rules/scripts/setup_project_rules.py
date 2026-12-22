@@ -14,15 +14,16 @@ END = "<!-- END MY PROJECT RULES -->"
 RULES_BLOCK = f"""{BEGIN}
 # My Project Rules
 
-These rules are mandatory for every Codex task in this repository.
+These rules are mandatory for every task in this repository.
 
 ## Memory
 
 - Use the `Project Memory Workflow` skill for persistent project memory.
-- Read this `AGENTS.md` and `docs/project-memory.md` before every non-trivial task or request.
-- Keep `docs/project-memory.md` current after every task.
-- Record durable items under the matching memory section: `قرار`, `اصلاح`, `فكرة`, `مشكلة`, or `قواعد`.
-- Update older memory entries when they are superseded instead of leaving contradictions.
+- Write all project memory in English.
+- Read this `AGENTS.md`, `docs/project-memory.md`, and relevant entries in `docs/categlog.md` before every non-trivial task or request.
+- Use `docs/project-memory.md` for a concise overview and links to detailed entries in `docs/categlog.md`.
+- After every task, record durable details in `docs/categlog.md` under Decisions, Fixes, Ideas, Problems, or Rules. Include the date, context, outcome, and relevant file paths when applicable.
+- Keep the overview and category entries current. Mark superseded entries and link to their replacements.
 
 ## Task Workflow
 
@@ -41,6 +42,13 @@ These rules are mandatory for every Codex task in this repository.
 
 ## Independent Review and Tests
 
+- Detect the active platform before assigning roles. Use its available models and supported delegation mechanism.
+- Claude: select an available Claude model for implementation and a more capable Claude model for independent review.
+- Codex: select an available Codex model and reasoning effort for implementation, then a more capable model or higher reasoning effort for independent review.
+- GLM: select an available GLM model for implementation and a more capable available model for independent review.
+- Antigravity: select from the models available in Antigravity, assigning a capable model to implementation and a stronger one to independent review.
+- Kimi: select an available Kimi model for implementation and a more capable available model for independent review.
+- For each task, choose the least costly or lower tier model that can reliably complete it. Reserve the stronger reviewer for independent review. Consider task complexity, model strengths, and available reasoning levels. Do not assume model names or tiers are available without checking.
 - Every task must have an independent reviewer distinct from the implementer. Assign a reviewer with higher capability than the implementer, using a stronger model or higher reasoning effort where available. The implementer cannot approve their own work.
 - The reviewer must independently inspect the requirements, changes, and relevant test results, and report findings before delivery. Have the implementer address findings and the reviewer verify the fixes.
 - If a higher-capability independent reviewer is unavailable, state the limitation and leave review pending. Never claim independent approval without it.
@@ -63,6 +71,13 @@ These rules are mandatory for every Codex task in this repository.
 
 ## Project-Type Skills
 
+- Web: act as a Senior Web Developer. Detect the frontend and backend stack from project files. Search for and use relevant skills for the detected frameworks, web architecture, accessibility, performance, and security before implementation. Use `frontend-skill` for visually led web design when applicable.
+- Desktop: act as a Senior Desktop Developer. Detect the language, UI toolkit, and target operating systems from project files. Search for and use relevant desktop and language skills before implementation.
+  - Rust: select Rust skills and the detected desktop framework, such as Tauri or egui.
+  - Python: select Python skills and the detected GUI toolkit, such as PySide, PyQt, or Tkinter.
+  - C#: select C# and .NET skills and the detected UI framework, such as WPF, WinUI, or Avalonia.
+  - C++: select C++ skills and the detected UI toolkit, such as Qt or wxWidgets.
+  - Include skills for packaging, platform integration, accessibility, and performance when relevant. Use available skills that match the stack and report gaps.
 - Flutter: act as a Senior Flutter Developer before implementation. Use `flutter-laam-project-style` when applicable. Use `flutter-architecture-reviewer` for architecture-sensitive work if installed. Search for and use other relevant Flutter skills before coding.
 - iOS: act as a Senior iOS Developer before implementation. Search for and use relevant Swift, SwiftUI, iOS debugging, performance, and architecture skills before coding.
 - Android: act as a Senior Android Developer before implementation. Search for and use relevant Android, Kotlin, Jetpack Compose, Gradle, emulator QA, and architecture skills before coding.
@@ -73,45 +88,45 @@ These rules are mandatory for every Codex task in this repository.
 
 MEMORY_TEMPLATE = """# Project Memory
 
-## تعريف المشروع
+## Project Overview
 
-- اكتب هدف المشروع وسياق المنتج هنا بعد فحص الكود.
+Describe the project purpose and product context after inspecting the code.
 
-## الحالة الحالية
+## Current State
 
-- اكتب الحالة الحالية للتطبيق أو النظام هنا.
+Summarize the current state of the project.
 
-## المعمارية والملفات المحورية
+## Architecture and Key Files
 
-- اكتب أهم المسارات والطبقات ونقاط الدخول هنا.
+List the main layers, paths, and entry points.
 
-## قرار
+## Detailed Memory
 
-- سجل القرارات الهندسية أو المنتجية الثابتة هنا.
+See [Categlog](categlog.md) for decisions, fixes, ideas, problems, and rules.
 
-## اصلاح
+## Recent Changes
 
-- سجل الإصلاحات المهمة التي تؤثر على السلوك أو الجودة هنا.
+Summarize completed work and link to relevant entries in Categlog.
 
-## فكرة
+## Open Questions
 
-- سجل الأفكار القابلة للتنفيذ أو التحسينات المقترحة هنا.
+Record questions that need a decision or further investigation.
+"""
 
-## مشكلة
 
-- سجل المشاكل المعروفة أو المخاطر أو القيود هنا.
+CATEGLOG_TEMPLATE = """# Project Memory Categlog
 
-## قواعد
+Record durable details in English. Include the date, context, outcome, and relevant file paths when applicable.
 
-- سجل قواعد المشروع التي يجب استمرار الالتزام بها هنا.
+## Decisions
 
-## سجل التغييرات
+## Fixes
 
-- سجل ملخصًا موجزًا بعد كل مهمة.
+## Ideas
 
-## Open Questions / نقاط تحتاج متابعة
+## Problems
 
-- سجل الأسئلة المفتوحة التي تحتاج قرارًا أو تحققًا لاحقًا.
+## Rules
 """
 
 
@@ -151,6 +166,12 @@ def main() -> int:
         docs_dir.mkdir(parents=True, exist_ok=True)
         memory_path.write_text(MEMORY_TEMPLATE, encoding="utf-8")
         changed.append(memory_path)
+
+    categlog_path = docs_dir / "categlog.md"
+    if not categlog_path.exists():
+        docs_dir.mkdir(parents=True, exist_ok=True)
+        categlog_path.write_text(CATEGLOG_TEMPLATE, encoding="utf-8")
+        changed.append(categlog_path)
 
     if changed:
         print("Updated:")
